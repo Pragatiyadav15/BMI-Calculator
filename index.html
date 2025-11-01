@@ -1,35 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../styles.css" />
-    <title>BMI Calculator</title>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a target="_blank" href="https://www.youtube.com/@chaiaurcode"
-        >Youtube channel</a
-      >
-    </nav>
-    <div class="container">
-      <h1>BMI Calculator</h1>
-      <form>
-        <p><label>Height in CM: </label><input type="text" id="height" /></p>
-        <p><label>Weight in KG: </label><input type="text" id="weight" /></p>
-        <button>Calculate</button>
-        <div id="results"></div>
-        <div id="weight-guide">
-          <h3>BMI Weight Guide</h3>
-          <p>Under Weight = Less than 18.6</p>
-          <p>Normal Range = 18.6 and 24.9</p>
-          <p>Overweight = Greater than 24.9</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Mithya Darpan - AI Cybersecurity Assistant</title>
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7V12C2 16.55 5.84 20.74 12 22C18.16 20.74 22 16.55 22 12V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8V12L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Mithya Darpan</h1>
+                    <p class="tagline">Agentic AI Cybersecurity Assistant</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>System Active</span>
+            </div>
         </div>
-      </form>
-    </div>
-  </body>
-  <script src="script.js"></script>
+    </header>
+
+    <main class="container">
+        <section class="scan-section">
+            <div class="section-header">
+                <h2>Website Security Scanner</h2>
+                <p>Enter a URL to perform comprehensive vulnerability analysis</p>
+            </div>
+            
+            <div class="scan-form-container">
+                <form id="scanForm">
+                    <div class="input-group">
+                        <label for="targetUrl">Target URL</label>
+                        <input 
+                            type="text" 
+                            id="targetUrl" 
+                            placeholder="https://example.com"
+                            required
+                        />
+                    </div>
+                    
+                    <div class="scan-options">
+                        <div class="option-group">
+                            <label for="scanDepth">Scan Depth</label>
+                            <select id="scanDepth">
+                                <option value="quick">Quick Scan</option>
+                                <option value="standard" selected>Standard Scan</option>
+                                <option value="deep">Deep Scan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label>
+                                <input type="checkbox" id="autoAction" />
+                                <span>Enable Auto-Response</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="scan-button" id="scanButton">
+                        <span class="button-text">Start Security Scan</span>
+                        <span class="button-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="agents-section" id="agentsSection" style="display: none;">
+            <div class="section-header">
+                <h2>AI Agents Activity</h2>
+                <p>Autonomous agents working in parallel</p>
+            </div>
+            
+            <div class="agents-grid">
+                <div class="agent-card" data-agent="crawler">
+                    <div class="agent-header">
+                        <div class="agent-icon">🕷️</div>
+                        <div class="agent-info">
+                            <h3>Crawler Agent</h3>
+                            <p class="agent-status">Idle</p>
+                        </div>
+                    </div>
+                    <div class="agent-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="agent-description">Discovering pages and endpoints</p>
+                </div>
+
+                <div class="agent-card" data-agent="inspector">
+                    <div class="agent-header">
+                        <div class="agent-icon">🔍</div>
+                        <div class="agent-info">
+                            <h3>Input Inspector</h3>
+                            <p class="agent-status">Idle</p>
+                        </div>
+                    </div>
+                    <div class="agent-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="agent-description">Analyzing form fields and inputs</p>
+                </div>
+
+                <div class="agent-card" data-agent="analyzer">
+                    <div class="agent-header">
+                        <div class="agent-icon">📊</div>
+                        <div class="agent-info">
+                            <h3>Script Analyzer</h3>
+                            <p class="agent-status">Idle</p>
+                        </div>
+                    </div>
+                    <div class="agent-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="agent-description">Inspecting JavaScript security</p>
+                </div>
+
+                <div class="agent-card" data-agent="tester">
+                    <div class="agent-header">
+                        <div class="agent-icon">🎯</div>
+                        <div class="agent-info">
+                            <h3>Endpoint Tester</h3>
+                            <p class="agent-status">Idle</p>
+                        </div>
+                    </div>
+                    <div class="agent-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="agent-description">Testing API vulnerabilities</p>
+                </div>
+
+                <div class="agent-card" data-agent="reporter">
+                    <div class="agent-header">
+                        <div class="agent-icon">📝</div>
+                        <div class="agent-info">
+                            <h3>Report Generator</h3>
+                            <p class="agent-status">Idle</p>
+                        </div>
+                    </div>
+                    <div class="agent-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="agent-description">Compiling security findings</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="section-header">
+                <h2>Security Assessment Report</h2>
+                <div class="report-actions">
+                    <button class="export-button" id="exportButton">Export Report</button>
+                </div>
+            </div>
+            
+            <div class="summary-cards">
+                <div class="summary-card critical">
+                    <div class="summary-number" id="criticalCount">0</div>
+                    <div class="summary-label">Critical</div>
+                </div>
+                <div class="summary-card high">
+                    <div class="summary-number" id="highCount">0</div>
+                    <div class="summary-label">High</div>
+                </div>
+                <div class="summary-card medium">
+                    <div class="summary-number" id="mediumCount">0</div>
+                    <div class="summary-label">Medium</div>
+                </div>
+                <div class="summary-card low">
+                    <div class="summary-number" id="lowCount">0</div>
+                    <div class="summary-label">Low</div>
+                </div>
+            </div>
+
+            <div class="vulnerabilities-container" id="vulnerabilitiesContainer">
+                <!-- Vulnerability cards will be dynamically inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mithya Darpan © 2025 | Autonomous AI-Powered Cybersecurity | Educational Purpose Only</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
